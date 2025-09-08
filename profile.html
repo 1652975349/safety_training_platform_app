@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>个人中心 - 安全培训平台</title>
+    <link rel="stylesheet" href="mobile-styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <div class="back-btn" onclick="goBack()">←</div>
+            <div class="page-title">个人中心</div>
+            <div class="edit-btn" onclick="editProfile()">✏️</div>
+        </div>
+    </header>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-text">首页</div>
+        </a>
+        <a href="my-training.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-text">我的培训</div>
+        </a>
+        <a href="exams.html" class="nav-item">
+            <div class="nav-icon">📝</div>
+            <div class="nav-text">考试</div>
+        </a>
+        <a href="profile.html" class="nav-item active">
+            <div class="nav-icon">👤</div>
+            <div class="nav-text">我的</div>
+        </a>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 个人信息卡片 -->
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <div class="avatar-img">👨‍💼</div>
+                <div class="avatar-edit" onclick="changeAvatar()">📷</div>
+            </div>
+            <div class="profile-info">
+                <div class="profile-name">张三</div>
+                <div class="profile-role">学员</div>
+                <div class="profile-dept">生产部</div>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-number">2,580</div>
+                    <div class="stat-label">积分</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">学时</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">证书</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 学习统计 -->
+        <!-- <div class="stats-section">
+            <h2 class="section-title">学习统计</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📅</div>
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">本月学习天数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">⏱️</div>
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">本月学时</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">📊</div>
+                    <div class="stat-number">85</div>
+                    <div class="stat-label">平均成绩</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">🏆</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">本月排名</div>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- 功能菜单 -->
+        <div class="menu-section">
+            <h2 class="section-title">功能菜单</h2>
+            <div class="menu-list">
+                <div class="menu-item" onclick="goToPoints()">
+                    <div class="menu-icon">⭐</div>
+                    <div class="menu-content">
+                        <div class="menu-title">积分中心</div>
+                        <div class="menu-desc">查看积分详情和兑换记录</div>
+                    </div>
+                    <div class="menu-arrow">></div>
+                </div>
+                <div class="menu-item" onclick="goToCertificates()">
+                    <div class="menu-icon">📜</div>
+                    <div class="menu-content">
+                        <div class="menu-title">我的证书</div>
+                        <div class="menu-desc">查看已获得的培训证书</div>
+                    </div>
+                    <div class="menu-arrow">></div>
+                </div>
+                <div class="menu-item" onclick="goToLearningHistory()">
+                    <div class="menu-icon">📚</div>
+                    <div class="menu-content">
+                        <div class="menu-title">学习记录</div>
+                        <div class="menu-desc">查看详细的学习历史记录</div>
+                    </div>
+                    <div class="menu-arrow">></div>
+                </div>
+                <div class="menu-item" onclick="goToNotifications()">
+                    <div class="menu-icon">🔔</div>
+                    <div class="menu-content">
+                        <div class="menu-title">消息通知</div>
+                        <div class="menu-desc">查看系统通知和消息</div>
+                    </div>
+                    <div class="menu-arrow">></div>
+                </div>
+                <div class="menu-item" onclick="goToSettings()">
+                    <div class="menu-icon">⚙️</div>
+                    <div class="menu-content">
+                        <div class="menu-title">设置</div>
+                        <div class="menu-desc">个人设置和偏好配置</div>
+                    </div>
+                    <div class="menu-arrow">></div>
+                </div>
+                <div class="menu-item" onclick="goToHelp()">
+                    <div class="menu-icon">❓</div>
+                    <div class="menu-content">
+                        <div class="menu-title">帮助中心</div>
+                        <div class="menu-desc">使用帮助和常见问题</div>
+                    </div>
+                    <div class="menu-arrow">></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 退出登录 -->
+        <div class="logout-section">
+            <button class="logout-btn" onclick="logout()">退出登录</button>
+        </div>
+    </main>
+
+    <script>
+        // 返回上一页
+        function goBack() {
+            window.history.back();
+        }
+
+        // 编辑个人资料
+        function editProfile() {
+            alert('编辑个人资料功能开发中...');
+        }
+
+        // 更换头像
+        function changeAvatar() {
+            alert('更换头像功能开发中...');
+        }
+
+        // 功能菜单跳转
+        function goToPoints() {
+            alert('积分中心功能开发中...');
+        }
+
+        function goToCertificates() {
+            alert('我的证书功能开发中...');
+        }
+
+        function goToLearningHistory() {
+            alert('学习记录功能开发中...');
+        }
+
+        function goToNotifications() {
+            alert('消息通知功能开发中...');
+        }
+
+        function goToSettings() {
+            alert('设置功能开发中...');
+        }
+
+        function goToHelp() {
+            alert('帮助中心功能开发中...');
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                // 清除本地存储的用户数据
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('userInfo');
+                sessionStorage.clear();
+                
+                // 跳转到登录页面
+                window.location.href = 'index.html';
+            }
+        }
+
+        // 底部导航切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== window.location.pathname.split('/').pop()) {
+                    window.location.href = href;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

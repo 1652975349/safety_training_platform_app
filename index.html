@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>安全培训平台 - 移动端</title>
+    <link rel="stylesheet" href="mobile-styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <div class="logo">安全培训</div>
+            <div class="user-avatar" onclick="toggleUserMenu()">👤</div>
+        </div>
+        <div class="user-menu" id="userMenu">
+            <div class="user-info">
+                <div class="user-name">张三</div>
+                <div class="user-role">学员</div>
+            </div>
+            <div class="menu-actions">
+                <button class="menu-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-text">首页</div>
+        </a>
+        <a href="my-training.html" class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div class="nav-text">我的培训</div>
+        </a>
+        <a href="exams.html" class="nav-item">
+            <div class="nav-icon">📝</div>
+            <div class="nav-text">考试</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div class="nav-text">我的</div>
+        </a>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 欢迎区域 -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h1>欢迎回来，张三</h1>
+                <p>继续您的安全培训之旅</p>
+            </div>
+            <div class="welcome-avatar">👨‍💼</div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon blue">📚</div>
+                <div class="stat-number">12</div>
+                <div class="stat-label">进行中课程</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">⏱️</div>
+                <div class="stat-number">156</div>
+                <div class="stat-label">累计学时</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">⭐</div>
+                <div class="stat-number">2,580</div>
+                <div class="stat-label">当前积分</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">📝</div>
+                <div class="stat-number">8</div>
+                <div class="stat-label">待考试</div>
+            </div>
+        </div>
+
+        <!-- 快速操作 -->
+        <div class="quick-actions">
+            <h2 class="section-title">快速操作</h2>
+            <div class="action-grid">
+                <button class="action-btn" onclick="goToTraining()">
+                    <div class="action-icon">📖</div>
+                    <div class="action-text">继续学习</div>
+                </button>
+                <button class="action-btn" onclick="goToExams()">
+                    <div class="action-icon">📝</div>
+                    <div class="action-text">开始考试</div>
+                </button>
+                <button class="action-btn" onclick="goToResources()">
+                    <div class="action-icon">📚</div>
+                    <div class="action-text">学习资源</div>
+                </button>
+                <button class="action-btn" onclick="goToPoints()">
+                    <div class="action-icon">⭐</div>
+                    <div class="action-text">积分中心</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 最近培训 -->
+        <div class="recent-section">
+            <h2 class="section-title">最近培训</h2>
+            <div class="training-list">
+                <div class="training-item">
+                    <div class="training-info">
+                        <div class="training-title">安全生产基础知识</div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">75%</span>
+                        </div>
+                    </div>
+                    <button class="continue-btn">继续</button>
+                </div>
+                <div class="training-item">
+                    <div class="training-info">
+                        <div class="training-title">电气安全操作规程</div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-text">100%</span>
+                        </div>
+                    </div>
+                    <button class="view-btn">查看</button>
+                </div>
+                <div class="training-item">
+                    <div class="training-info">
+                        <div class="training-title">消防安全培训</div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <span class="progress-text">30%</span>
+                        </div>
+                    </div>
+                    <button class="continue-btn">继续</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 待办事项 -->
+        <div class="todo-section">
+            <h2 class="section-title">待办事项</h2>
+            <div class="todo-list">
+                <div class="todo-item urgent">
+                    <div class="todo-icon">📝</div>
+                    <div class="todo-content">
+                        <div class="todo-title">消防安全考试</div>
+                        <div class="todo-time">截止：2024-01-22</div>
+                    </div>
+                    <button class="todo-btn">开始</button>
+                </div>
+                <div class="todo-item">
+                    <div class="todo-icon">📚</div>
+                    <div class="todo-content">
+                        <div class="todo-title">完成安全生产基础知识</div>
+                        <div class="todo-time">剩余：25%</div>
+                    </div>
+                    <button class="todo-btn">继续</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 用户菜单切换
+        function toggleUserMenu() {
+            const menu = document.getElementById('userMenu');
+            menu.classList.toggle('show');
+        }
+
+        // 点击其他地方关闭菜单
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('userMenu');
+            const avatar = document.querySelector('.user-avatar');
+            if (!avatar.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove('show');
+            }
+        });
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                window.location.href = '../index.html';
+            }
+        }
+
+        // 快速操作跳转
+        function goToTraining() {
+            window.location.href = 'my-training.html';
+        }
+
+        function goToExams() {
+            window.location.href = 'exams.html';
+        }
+
+        function goToResources() {
+            alert('学习资源功能开发中...');
+        }
+
+        function goToPoints() {
+            alert('积分中心功能开发中...');
+        }
+
+        // 底部导航切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== window.location.pathname.split('/').pop()) {
+                    window.location.href = href;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

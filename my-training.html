@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>我的培训 - 安全培训平台</title>
+    <link rel="stylesheet" href="mobile-styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <div class="back-btn" onclick="goBack()">←</div>
+            <div class="page-title">我的培训</div>
+            <div class="filter-btn" onclick="toggleFilter()">🔍</div>
+        </div>
+        <div class="filter-menu" id="filterMenu">
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label>类型筛选</label>
+                    <select class="filter-select">
+                        <option value="">全部类型</option>
+                        <option value="required">必修课程</option>
+                        <option value="optional">选修课程</option>
+                        <option value="exam">考试</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>状态筛选</label>
+                    <select class="filter-select">
+                        <option value="">全部状态</option>
+                        <option value="pending">未开始</option>
+                        <option value="progress">进行中</option>
+                        <option value="completed">已完成</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="filter-apply" onclick="applyFilter()">应用筛选</button>
+                    <button class="filter-reset" onclick="resetFilter()">重置</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-text">首页</div>
+        </a>
+        <a href="my-training.html" class="nav-item active">
+            <div class="nav-icon">📚</div>
+            <div class="nav-text">我的培训</div>
+        </a>
+        <a href="exams.html" class="nav-item">
+            <div class="nav-icon">📝</div>
+            <div class="nav-text">考试</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div class="nav-text">我的</div>
+        </a>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 学时统计 -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon blue">⏱️</div>
+                <div class="stat-number">156</div>
+                <div class="stat-label">累计学时</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-number">8</div>
+                <div class="stat-label">已完成</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div class="stat-number">3</div>
+                <div class="stat-label">进行中</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">📝</div>
+                <div class="stat-number">2</div>
+                <div class="stat-label">待考试</div>
+            </div>
+        </div>
+
+        <!-- 培训列表 -->
+        <div class="training-section">
+            <h2 class="section-title">培训列表</h2>
+            <div class="training-list">
+                <!-- 必修课程 -->
+                <div class="training-item required">
+                    <div class="training-header">
+                        <div class="training-type">必修课程</div>
+                        <div class="training-status progress">进行中</div>
+                    </div>
+                    <div class="training-content">
+                        <div class="training-title">安全生产基础知识培训</div>
+                        <div class="training-desc">涵盖安全生产法律法规、安全管理制度等基础内容</div>
+                        <div class="training-meta">
+                            <span class="meta-item">📅 截止：2024-02-10</span>
+                            <span class="meta-item">⏱️ 8小时</span>
+                        </div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">75%</span>
+                        </div>
+                    </div>
+                    <div class="training-actions">
+                        <button class="action-btn primary" onclick="continueTraining()">继续学习</button>
+                        <button class="action-btn secondary" onclick="viewDetails()">查看详情</button>
+                    </div>
+                </div>
+
+                <div class="training-item required">
+                    <div class="training-header">
+                        <div class="training-type">必修课程</div>
+                        <div class="training-status completed">已完成</div>
+                    </div>
+                    <div class="training-content">
+                        <div class="training-title">电气安全操作规程</div>
+                        <div class="training-desc">电气设备操作安全规范、事故预防措施</div>
+                        <div class="training-meta">
+                            <span class="meta-item">📅 截止：2024-01-25</span>
+                            <span class="meta-item">⏱️ 6小时</span>
+                        </div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-text">100%</span>
+                        </div>
+                    </div>
+                    <div class="training-actions">
+                        <button class="action-btn secondary" onclick="viewCertificate()">查看证书</button>
+                        <button class="action-btn warning" onclick="retakeTraining()">重新学习</button>
+                    </div>
+                </div>
+
+                <!-- 选修课程 -->
+                <div class="training-item optional">
+                    <div class="training-header">
+                        <div class="training-type">选修课程</div>
+                        <div class="training-status progress">进行中</div>
+                    </div>
+                    <div class="training-content">
+                        <div class="training-title">消防安全培训</div>
+                        <div class="training-desc">消防器材使用、火灾逃生、应急处理</div>
+                        <div class="training-meta">
+                            <span class="meta-item">📅 截止：2024-02-15</span>
+                            <span class="meta-item">⏱️ 4小时</span>
+                        </div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <span class="progress-text">30%</span>
+                        </div>
+                    </div>
+                    <div class="training-actions">
+                        <button class="action-btn primary" onclick="continueTraining()">继续学习</button>
+                        <button class="action-btn secondary" onclick="viewDetails()">查看详情</button>
+                    </div>
+                </div>
+
+                <!-- 考试 -->
+                <div class="training-item exam">
+                    <div class="training-header">
+                        <div class="training-type">正式考试</div>
+                        <div class="training-status completed">已通过</div>
+                    </div>
+                    <div class="training-content">
+                        <div class="training-title">安全生产基础知识考试</div>
+                        <div class="training-desc">安全生产基础知识综合考试</div>
+                        <div class="training-meta">
+                            <span class="meta-item">📅 截止：2024-01-20</span>
+                            <span class="meta-item">⏱️ 1小时</span>
+                            <span class="meta-item">📊 85分</span>
+                        </div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-text">100%</span>
+                        </div>
+                    </div>
+                    <div class="training-actions">
+                        <button class="action-btn secondary" onclick="viewScore()">查看成绩</button>
+                        <button class="action-btn warning" onclick="retakeExam()">重新考试</button>
+                    </div>
+                </div>
+
+                <div class="training-item exam urgent">
+                    <div class="training-header">
+                        <div class="training-type">正式考试</div>
+                        <div class="training-status pending">待考试</div>
+                    </div>
+                    <div class="training-content">
+                        <div class="training-title">消防安全考试</div>
+                        <div class="training-desc">消防安全知识综合考试</div>
+                        <div class="training-meta">
+                            <span class="meta-item">📅 截止：2024-01-22</span>
+                            <span class="meta-item">⏱️ 1小时</span>
+                        </div>
+                        <div class="training-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">0%</span>
+                        </div>
+                    </div>
+                    <div class="training-actions">
+                        <button class="action-btn primary" onclick="startExam()">开始考试</button>
+                        <button class="action-btn secondary" onclick="practiceExam()">模拟考试</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 人脸识别提示 -->
+        <div class="security-notice">
+            <div class="notice-icon">🔒</div>
+            <div class="notice-content">
+                <div class="notice-title">人脸识别防作弊</div>
+                <div class="notice-desc">系统已启用人脸识别功能，确保学习过程真实有效</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 返回上一页
+        function goBack() {
+            window.history.back();
+        }
+
+        // 切换筛选菜单
+        function toggleFilter() {
+            const menu = document.getElementById('filterMenu');
+            menu.classList.toggle('show');
+        }
+
+        // 应用筛选
+        function applyFilter() {
+            alert('筛选功能开发中...');
+            document.getElementById('filterMenu').classList.remove('show');
+        }
+
+        // 重置筛选
+        function resetFilter() {
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.value = '';
+            });
+            document.getElementById('filterMenu').classList.remove('show');
+        }
+
+        // 培训相关操作
+        function continueTraining() {
+            alert('继续学习功能开发中...');
+        }
+
+        function viewDetails() {
+            alert('查看详情功能开发中...');
+        }
+
+        function viewCertificate() {
+            alert('查看证书功能开发中...');
+        }
+
+        function retakeTraining() {
+            if (confirm('确定要重新学习这门课程吗？')) {
+                alert('重新学习功能开发中...');
+            }
+        }
+
+        function viewScore() {
+            alert('查看成绩功能开发中...');
+        }
+
+        function retakeExam() {
+            if (confirm('确定要重新参加考试吗？')) {
+                alert('重新考试功能开发中...');
+            }
+        }
+
+        function startExam() {
+            if (confirm('确定要开始考试吗？考试过程中将启用人脸识别。')) {
+                alert('开始考试功能开发中...');
+            }
+        }
+
+        function practiceExam() {
+            alert('模拟考试功能开发中...');
+        }
+
+        // 点击其他地方关闭筛选菜单
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('filterMenu');
+            const filterBtn = document.querySelector('.filter-btn');
+            if (!filterBtn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove('show');
+            }
+        });
+
+        // 底部导航切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== window.location.pathname.split('/').pop()) {
+                    window.location.href = href;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
